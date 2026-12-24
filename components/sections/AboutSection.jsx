@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import React, { useState } from "react";
 import Image from "next/image";
@@ -92,30 +92,6 @@ export default function AboutSection() {
             </div>
 
             {/* Secondary Botanical & Study Thumbnails */}
-            <div className="grid grid-cols-2 gap-3 mt-3">
-              <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-[#29312A]/10">
-                <Image
-                  src={PROFILE.readingPortrait}
-                  alt={isEnglish ? "Firnanda among bookshelves" : "Firnanda di antara rak buku"}
-                  fill
-                  sizes="220px"
-                  className={`object-cover object-top transition-all duration-700 ${
-                    monoPortrait ? "grayscale" : ""
-                  }`}
-                />
-              </div>
-              <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-[#29312A]/10">
-                <Image
-                  src={PROFILE.gardenPortrait}
-                  alt={isEnglish ? "Firnanda beside white garden roses" : "Firnanda di taman bunga mawar putih"}
-                  fill
-                  sizes="220px"
-                  className={`object-cover object-top transition-all duration-700 ${
-                    monoPortrait ? "grayscale" : ""
-                  }`}
-                />
-              </div>
-            </div>
 
             <p className="mt-4 font-display italic text-sm text-[#85684D] text-center">
               {isEnglish

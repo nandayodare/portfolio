@@ -129,118 +129,82 @@ export default function ProjectSection() {
           })}
         </div>
 
-        {/* 3 COMPACT FEATURED CASE STUDIES */}
+        {/* FEATURED PROJECTS — MATCH ARCHIVE CARD LAYOUT */}
         {featuredList.length > 0 && (
-          <div className="space-y-7 mb-14">
-            {featuredList.map((project, idx) => {
-              const reverse = idx % 2 === 1;
-              return (
+          <div className="mb-14">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {featuredList.map((project, idx) => (
                 <motion.article
                   key={project.id}
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
-                  className="rounded-3xl bg-[#FAF8F1] text-[#29312A] border border-[#29312A]/12 overflow-hidden shadow-[0_14px_38px_-22px_rgba(32,59,47,0.22)] grid grid-cols-1 lg:grid-cols-12 items-stretch"
+                  transition={{
+                    duration: 0.45,
+                    delay: idx * 0.04,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="rounded-2xl bg-[#FAF8F1]/95 border border-[#29312A]/12 overflow-hidden flex flex-col justify-between transition-shadow duration-300 hover:shadow-[0_14px_32px_-18px_rgba(32,59,47,0.22)]"
                 >
-                  {/* Uncropped Dashboard / App Preview (42% on desktop) */}
-                  <button
-                    type="button"
-                    onClick={(e) => openProject(project.id, e.currentTarget)}
-                    className={`group lg:col-span-5 relative h-[210px] sm:h-[240px] lg:h-auto lg:min-h-[268px] w-full bg-[#EFECE1] p-3 flex items-center justify-center text-left border-b lg:border-b-0 ${
-                      reverse ? "lg:order-2 lg:border-l" : "lg:border-r"
-                    } border-[#29312A]/10`}
-                    aria-label={`${isEnglish ? "View case study" : "Lihat studi kasus"}: ${t(project, "title")}`}
-                  >
-                    <div className="relative w-full h-full rounded-xl overflow-hidden bg-[#FAF8F1] border border-[#29312A]/10">
-                      <Image
-                        src={project.image}
-                        alt={t(project, "title")}
-                        fill
-                        sizes="(max-width: 1024px) 92vw, 440px"
-                        className="object-contain p-1 transition-transform duration-500 group-hover:scale-[1.02]"
-                      />
-                    </div>
-                  </button>
+                  <div>
+                    <button
+                      type="button"
+                      onClick={(e) => openProject(project.id, e.currentTarget)}
+                      className="group relative h-[175px] sm:h-[190px] w-full bg-[#EFECE1] p-2.5 flex items-center justify-center text-left border-b border-[#29312A]/10"
+                      aria-label={`${isEnglish ? "View case study" : "Lihat studi kasus"}: ${t(project, "title")}`}
+                    >
+                      <div className="relative w-full h-full rounded-lg overflow-hidden bg-[#FAF8F1] border border-[#29312A]/8">
+                        <Image
+                          src={project.image}
+                          alt={t(project, "title")}
+                          fill
+                          sizes="(max-width: 768px) 92vw, 480px"
+                          className="object-contain p-1 transition-transform duration-500 group-hover:scale-[1.02]"
+                        />
+                      </div>
+                    </button>
 
-                  {/* Compact Editorial Text Content (58% on desktop) */}
-                  <div className={`lg:col-span-7 p-5 lg:p-6 flex flex-col justify-between gap-3 ${reverse ? "lg:order-1" : ""}`}>
-                    <div className="space-y-2">
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-editorial">
+                    <div className="p-5 space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono-editorial">
                         <span className="uppercase tracking-[0.14em] text-[#687D57]">
-                          {isEnglish ? `Featured ${project.featuredRank}` : `Utama ${project.featuredRank}`} · {t(project, "category")}
+                          {isEnglish
+                            ? `Featured ${project.featuredRank}`
+                            : `Utama ${project.featuredRank}`} · {t(project, "category")}
                         </span>
                         <span className="text-[#85684D]">
-                          {t(project, "date")}
+                          {project.video
+                            ? `${t(project, "date")} · Video`
+                            : t(project, "date")}
                         </span>
                       </div>
 
-                      <h3 className="font-display text-2xl sm:text-[1.6rem] font-medium text-[#203B2F] leading-snug">
+                      <h4 className="font-display text-xl sm:text-[1.35rem] font-medium text-[#203B2F] leading-snug">
                         {t(project, "title")}
-                      </h3>
+                      </h4>
 
-                      <p className="text-xs sm:text-[13px] leading-relaxed text-[#29312A]/82 line-clamp-2">
+                      <p className="text-xs sm:text-[13px] leading-relaxed text-[#29312A]/78 line-clamp-2">
                         {t(project, "desc")}
                       </p>
-
-                      {/* Key Finding & Contribution */}
-                      <div className="rounded-xl bg-[#F3F0E6]/85 border border-[#29312A]/10 px-3 py-2 space-y-1">
-                        <p className="text-xs leading-snug text-[#29312A] line-clamp-2">
-                          <span className="font-semibold text-[#203B2F]">
-                            {isEnglish ? "Key Finding: " : "Temuan Utama: "}
-                          </span>
-                          {isEnglish ? project.keyFindingEn : project.keyFindingId}
-                        </p>
-                        <p className="text-[11px] leading-snug text-[#29312A]/78 line-clamp-2">
-                          <span className="font-semibold text-[#85684D]">
-                            {isEnglish ? "Contribution: " : "Kontribusi: "}
-                          </span>
-                          {isEnglish ? project.contributionEn : project.contributionId}
-                        </p>
-                      </div>
-
-                      <p className="font-mono-editorial text-[11px] text-[#687D57] truncate">
-                        {project.tech.join("  ·  ")}
-                      </p>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-4 pt-2.5 border-t border-[#29312A]/10">
-                      <button
-                        type="button"
-                        onClick={(e) => openProject(project.id, e.currentTarget)}
-                        className="px-4 py-2 rounded-full bg-[#203B2F] text-[#FAF8F1] text-xs font-medium tracking-wide hover:bg-[#15271F] transition-colors"
-                      >
-                        {isEnglish ? "View Case Study →" : "Lihat Studi Kasus →"}
-                      </button>
-
-                      {project.link && (
-                        <a
-                          href={project.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="editorial-link font-mono-editorial text-xs text-[#203B2F]"
-                        >
-                          {isEnglish ? "Open Live Link ↗" : "Buka Tautan Live ↗"}
-                        </a>
-                      )}
-
-                      {project.file && (
-                        <a
-                          href={project.file}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="editorial-link font-mono-editorial text-xs text-[#85684D]"
-                        >
-                          {isEnglish ? "PDF Report ↗" : "Laporan PDF ↗"}
-                        </a>
-                      )}
                     </div>
                   </div>
+
+                  <div className="px-5 py-3 border-t border-[#29312A]/10 flex items-center justify-between gap-3">
+                    <span className="font-mono-editorial text-[10px] text-[#29312A]/60 truncate">
+                      {project.tech.slice(0, 3).join(" · ")}
+                    </span>
+
+                    <button
+                      type="button"
+                      onClick={(e) => openProject(project.id, e.currentTarget)}
+                      className="editorial-link font-mono-editorial text-[11px] text-[#203B2F] font-medium shrink-0"
+                    >
+                      {isEnglish ? "Details →" : "Detail →"}
+                    </button>
+                  </div>
                 </motion.article>
-              );
-            })}
+              ))}
+            </div>
           </div>
         )}
-
         {/* COMPACT ADDITIONAL VERIFIED PROJECTS ARCHIVE */}
         {archiveList.length > 0 && (
           <div>
