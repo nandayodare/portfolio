@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useSyncExternalStore } from "react";
+import { MotionConfig } from "framer-motion";
 
 const LanguageContext = createContext({
   language: "id",
@@ -68,7 +69,7 @@ export function LanguageProvider({ children }) {
         isIndonesian: language === "id",
       }}
     >
-      {children}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </LanguageContext.Provider>
   );
 }

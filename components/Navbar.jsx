@@ -1,16 +1,16 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLanguage } from "../context/LanguageContext";
+import { scrollToSection } from "../lib/scroll";
 
 const NAV_ITEMS = [
+  { id: "home", idLabel: "Beranda", enLabel: "Home" },
+  { id: "projects", idLabel: "Karya", enLabel: "Work" },
   { id: "about", idLabel: "Tentang", enLabel: "About" },
-  { id: "tools", idLabel: "Keahlian", enLabel: "Tools" },
-  { id: "brand", idLabel: "Karakter", enLabel: "Brand" },
-  { id: "projects", idLabel: "Proyek", enLabel: "Projects" },
   { id: "experience", idLabel: "Pengalaman", enLabel: "Experience" },
-  { id: "organizations", idLabel: "Organisasi", enLabel: "Organizations" },
+  { id: "tools", idLabel: "Keahlian", enLabel: "Toolkit" },
   { id: "certificates", idLabel: "Sertifikat", enLabel: "Certificates" },
   { id: "contact", idLabel: "Kontak", enLabel: "Contact" },
 ];
@@ -19,9 +19,11 @@ export default function Navbar() {
   const { language, setLanguage } = useLanguage();
   const [active, setActive] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuBtnRef = useRef(null);
+  const drawerCloseRef = useRef(null);
 
   useEffect(() => {
-    const ids = ["home", ...NAV_ITEMS.map((item) => item.id)];
+    const ids = NAV_ITEMS.map((item) => item.id);
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -41,53 +43,53 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  const closeMenu = () => {
+    setMenuOpen(false);
+    requestAnimationFrame(() => {
+      menuBtnRef.current?.focus();
+    });
+  };
+
   useEffect(() => {
     if (!menuOpen) return;
+    drawerCloseRef.current?.focus();
     const onKey = (e) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape") closeMenu();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
-  const scrollTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-      setMenuOpen(false);
-    }
+  const navigateTo = (id) => {
+    scrollToSection(id);
+    setMenuOpen(false);
   };
 
   return (
     <>
-      <header className="fixed top-0 inset-x-0 z-50 px-4 sm:px-6 lg:px-10 pt-4 sm:pt-5 pointer-events-none">
+      <header className="fixed top-0 inset-x-0 z-50 px-4 sm:px-6 lg:px-10 pt-2.5 sm:pt-3 pointer-events-none">
         <div
-          className="max-w-7xl mx-auto flex items-center justify-between gap-4 px-5 py-3 rounded-full backdrop-blur-xl transition-colors duration-300 pointer-events-auto"
+          className="max-w-[1080px] mx-auto flex items-center justify-between gap-4 px-4 sm:px-5 py-2 rounded-full backdrop-blur-xl shadow-[0_8px_28px_rgba(21,39,31,0.08)] transition-colors duration-300 pointer-events-auto"
           style={{
             backgroundColor: "var(--nav-bg)",
             border: "1px solid var(--nav-border)",
             color: "var(--nav-ink)",
           }}
         >
-          {/* Editorial Monogram */}
+          {/* Wordmark */}
           <button
             type="button"
-            onClick={() => scrollTo("home")}
-            className="flex items-center gap-2.5 group shrink-0"
+            onClick={() => navigateTo("home")}
+            className="flex items-center gap-2.5 shrink-0 text-left"
             aria-label={language === "en" ? "Back to top" : "Kembali ke atas"}
           >
-            <span className="font-display italic text-xl font-semibold tracking-tight leading-none">
-              F.A.
-            </span>
-            <span
-              className="hidden sm:inline font-mono-editorial text-[10px] uppercase tracking-[0.28em]"
-              style={{ color: "var(--nav-ink-muted)" }}
-            >
-              Archive
+            <span className="w-2.5 h-2.5 rounded-full bg-[#687D57] inline-block" aria-hidden="true" />
+            <span className="font-display italic text-lg sm:text-xl font-medium tracking-tight leading-none">
+              Firnanda Amalia
             </span>
           </button>
 
-          {/* Desktop Navigation */}
+          {/* Desktop Links */}
           <nav
             aria-label={language === "en" ? "Primary navigation" : "Navigasi utama"}
             className="hidden lg:flex items-center gap-1"
@@ -98,8 +100,8 @@ export default function Navbar() {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => scrollTo(item.id)}
-                  className="relative px-3 py-1.5 text-[11px] font-mono-editorial uppercase tracking-[0.18em] rounded-full transition-opacity duration-200 whitespace-nowrap"
+                  onClick={() => navigateTo(item.id)}
+                  className="relative px-3.5 py-1.5 text-xs font-medium tracking-wide rounded-full transition-colors duration-200 whitespace-nowrap"
                   style={{
                     color: isActive ? "var(--nav-ink)" : "var(--nav-ink-muted)",
                   }}
@@ -107,10 +109,9 @@ export default function Navbar() {
                   {language === "en" ? item.enLabel : item.idLabel}
                   {isActive && (
                     <motion.span
-                      layoutId="nav-active-underline"
-                      className="absolute left-3 right-3 bottom-0.5 h-[1px]"
-                      style={{ backgroundColor: "var(--nav-ink)" }}
-                      transition={{ type: "spring", stiffness: 400, damping: 34 }}
+                      layoutId="desk-nav-pill"
+                      className="absolute inset-x-3 bottom-0.5 h-[2px] rounded-full bg-[#687D57]"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
                     />
                   )}
                 </button>
@@ -118,7 +119,7 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Controls */}
+          {/* Language Switcher & Mobile Menu */}
           <div className="flex items-center gap-2 shrink-0">
             <div
               role="group"
@@ -129,10 +130,10 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setLanguage("id")}
-                className="px-2.5 py-1 text-[10px] font-mono-editorial uppercase tracking-[0.16em] rounded-full transition-all"
+                className="px-2.5 py-1 text-[11px] font-mono-editorial uppercase rounded-full transition-all"
                 style={{
-                  backgroundColor: language === "id" ? "var(--nav-ink)" : "transparent",
-                  color: language === "id" ? "var(--canvas-bg)" : "var(--nav-ink-muted)",
+                  backgroundColor: language === "id" ? "#203B2F" : "transparent",
+                  color: language === "id" ? "#FAF8F1" : "var(--nav-ink-muted)",
                 }}
               >
                 ID
@@ -140,10 +141,10 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setLanguage("en")}
-                className="px-2.5 py-1 text-[10px] font-mono-editorial uppercase tracking-[0.16em] rounded-full transition-all"
+                className="px-2.5 py-1 text-[11px] font-mono-editorial uppercase rounded-full transition-all"
                 style={{
-                  backgroundColor: language === "en" ? "var(--nav-ink)" : "transparent",
-                  color: language === "en" ? "var(--canvas-bg)" : "var(--nav-ink-muted)",
+                  backgroundColor: language === "en" ? "#203B2F" : "transparent",
+                  color: language === "en" ? "#FAF8F1" : "var(--nav-ink-muted)",
                 }}
               >
                 EN
@@ -151,6 +152,7 @@ export default function Navbar() {
             </div>
 
             <button
+              ref={menuBtnRef}
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               className="lg:hidden w-9 h-9 rounded-full flex flex-col items-center justify-center gap-1.5"
@@ -158,23 +160,23 @@ export default function Navbar() {
               aria-label={
                 menuOpen
                   ? language === "en"
-                    ? "Close navigation menu"
-                    : "Tutup menu navigasi"
+                    ? "Close menu"
+                    : "Tutup menu"
                   : language === "en"
-                  ? "Open navigation menu"
-                  : "Buka menu navigasi"
+                  ? "Open menu"
+                  : "Buka menu"
               }
               aria-expanded={menuOpen}
             >
               <span
-                className="block w-4 h-[1px] transition-transform duration-200"
+                className="block w-4 h-[1.5px] transition-transform duration-200"
                 style={{
                   backgroundColor: "var(--nav-ink)",
                   transform: menuOpen ? "translateY(3.5px) rotate(45deg)" : "none",
                 }}
               />
               <span
-                className="block w-4 h-[1px] transition-transform duration-200"
+                className="block w-4 h-[1.5px] transition-transform duration-200"
                 style={{
                   backgroundColor: "var(--nav-ink)",
                   transform: menuOpen ? "translateY(-3.5px) rotate(-45deg)" : "none",
@@ -193,43 +195,56 @@ export default function Navbar() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => setMenuOpen(false)}
-              className="fixed inset-0 z-40 bg-[#1A0F0A]/75 backdrop-blur-sm lg:hidden"
+              onClick={closeMenu}
+              className="fixed inset-0 z-[110] bg-[#15271F]/65 backdrop-blur-sm lg:hidden"
             />
             <motion.aside
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 320, damping: 32 }}
-              className="fixed top-0 right-0 bottom-0 z-50 w-[80%] max-w-xs bg-[#1A0F0A] text-[#F0EAE1] border-l border-[#F0EAE1]/15 p-8 pt-24 flex flex-col justify-between lg:hidden"
+              role="dialog"
+              aria-modal="true"
+              aria-label={language === "en" ? "Mobile navigation" : "Navigasi mobile"}
+              className="fixed top-0 right-0 bottom-0 z-[120] w-[82%] max-w-xs bg-[#FAF8F1] text-[#29312A] border-l border-[#29312A]/12 p-7 pt-6 flex flex-col justify-between lg:hidden"
             >
-              <nav className="flex flex-col gap-5" aria-label="Mobile navigation">
-                <button
-                  type="button"
-                  onClick={() => scrollTo("home")}
-                  className="text-left font-display italic text-2xl tracking-tight border-b border-[#F0EAE1]/10 pb-3"
-                >
-                  {language === "en" ? "Home" : "Beranda"}
-                </button>
-                {NAV_ITEMS.map((item, idx) => (
+              <div>
+                <div className="flex items-center justify-between pb-5 mb-6 border-b border-[#29312A]/12">
+                  <span className="font-display italic text-lg text-[#203B2F]">
+                    Firnanda Amalia
+                  </span>
                   <button
-                    key={item.id}
+                    ref={drawerCloseRef}
                     type="button"
-                    onClick={() => scrollTo(item.id)}
-                    className="flex items-baseline justify-between text-left border-b border-[#F0EAE1]/10 pb-3"
+                    onClick={closeMenu}
+                    aria-label={language === "en" ? "Close menu" : "Tutup menu"}
+                    className="w-9 h-9 rounded-full border border-[#29312A]/20 text-[#29312A] flex items-center justify-center text-sm hover:bg-[#203B2F] hover:text-[#FAF8F1] transition-colors"
                   >
-                    <span className="font-display text-2xl tracking-tight">
-                      {language === "en" ? item.enLabel : item.idLabel}
-                    </span>
-                    <span className="font-mono-editorial text-[10px] text-[#F0EAE1]/45">
-                      0{idx + 1}
-                    </span>
+                    ✕
                   </button>
-                ))}
-              </nav>
+                </div>
 
-              <p className="font-mono-editorial text-[10px] uppercase tracking-[0.26em] text-[#F0EAE1]/45">
-                Firnanda Amalia · Portfolio
+                <nav className="flex flex-col gap-4" aria-label="Mobile navigation">
+                  {NAV_ITEMS.map((item, idx) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => navigateTo(item.id)}
+                      className="flex items-baseline justify-between text-left border-b border-[#29312A]/10 pb-3 hover:text-[#203B2F]"
+                    >
+                      <span className="font-display text-2xl tracking-tight">
+                        {language === "en" ? item.enLabel : item.idLabel}
+                      </span>
+                      <span className="font-mono-editorial text-[10px] text-[#687D57]">
+                        0{idx + 1}
+                      </span>
+                    </button>
+                  ))}
+                </nav>
+              </div>
+
+              <p className="font-mono-editorial text-[11px] text-[#29312A]/60">
+                The Living Analyst&apos;s Desk · Firnanda Amalia
               </p>
             </motion.aside>
           </>

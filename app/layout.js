@@ -1,8 +1,8 @@
-import { Cormorant_Garamond, DM_Sans, DM_Mono } from "next/font/google";
+import { Fraunces, DM_Sans, IBM_Plex_Mono } from "next/font/google";
 import { LanguageProvider } from "../context/LanguageContext";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+const fraunces = Fraunces({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
   style: ["normal", "italic"],
@@ -17,22 +17,22 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-const dmMono = DM_Mono({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  weight: ["400", "500"],
   style: ["normal", "italic"],
   variable: "--font-mono",
   display: "swap",
 });
 
 export const metadata = {
-  title: "Firnanda Amalia — Data Analytics & Business Intelligence Portfolio",
+  title: "Firnanda Amalia | Data Analytics & Business Intelligence Portfolio",
   description:
-    "Editorial portfolio of Firnanda Amalia, Information Systems student focused on Data Analytics, Business Intelligence, interactive dashboards, and digital operations.",
+    "Interactive botanical portfolio of Firnanda Amalia, an Information Systems student at Universitas Esa Unggul focused on Data Analytics, Business Intelligence, interactive dashboards, and thoughtful digital interfaces.",
   openGraph: {
-    title: "Firnanda Amalia — Data Analytics & BI Portfolio",
+    title: "Firnanda Amalia | Data Analytics & Business Intelligence Portfolio",
     description:
-      "Selected projects, experience, organizations, and certifications in Data Analytics and Business Intelligence.",
+      "Explore The Living Analyst's Desk — selected Data Analytics & Business Intelligence case studies, experience, toolkit, and certifications.",
     type: "website",
     locale: "id_ID",
     alternateLocale: "en_US",
@@ -43,10 +43,10 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="id"
-      className={`${cormorant.variable} ${dmSans.variable} ${dmMono.variable}`}
+      className={`${fraunces.variable} ${dmSans.variable} ${ibmPlexMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="antialiased selection:bg-[#400E0E] selection:text-[#F0EAE1]">
+      <body className="antialiased selection:bg-[#203B2F] selection:text-[#FAF8F1]">
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

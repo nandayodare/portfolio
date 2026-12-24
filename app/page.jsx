@@ -1,34 +1,32 @@
 import ScrollBackdrop from "../components/ScrollBackdrop";
 import AmbientCanvas from "../components/AmbientCanvas";
-import EditorialCursor from "../components/EditorialEffects";
+import BotanicalAtmosphere from "../components/BotanicalAtmosphere";
 import Navbar from "../components/Navbar";
 import HeroSection from "../components/sections/HeroSection";
-import AboutSection from "../components/sections/AboutSection";
-import ToolsSection from "../components/sections/ToolsSection";
-import BrandSection from "../components/sections/BrandSection";
+import RecruiterSnapshotSection from "../components/sections/RecruiterSnapshotSection";
 import ProjectSection from "../components/sections/ProjectSection";
+import AboutSection from "../components/sections/AboutSection";
 import ExperienceSection from "../components/sections/ExperienceSection";
-import OrganizationSection from "../components/sections/OrganizationSection";
+import ToolsSection from "../components/sections/ToolsSection";
 import CertificateSection from "../components/sections/CertificateSection";
 import ContactSection from "../components/sections/ContactSection";
 
-// Server Component entry — keeps client JS isolated strictly to interactive islands.
+// Server Component root page — isolates client JS strictly to interactive islands.
 export default function HomePage() {
   return (
     <div className="relative min-h-screen overflow-x-clip">
       <ScrollBackdrop />
       <AmbientCanvas />
-      <EditorialCursor />
+      <BotanicalAtmosphere />
       <Navbar />
 
-      <main className="relative z-10">
+      <main className="relative">
         <HeroSection />
-        <AboutSection />
-        <ToolsSection />
-        <BrandSection />
+        <RecruiterSnapshotSection />
         <ProjectSection />
+        <AboutSection />
         <ExperienceSection />
-        <OrganizationSection />
+        <ToolsSection />
         <CertificateSection />
         <ContactSection />
       </main>

@@ -40,18 +40,12 @@ export default function ScrollBackdrop() {
       const g = Math.round(rgb[1]);
       const b = Math.round(rgb[2]);
       root.style.setProperty("--canvas-bg", `rgb(${r}, ${g}, ${b})`);
-      // Keep navbar glass cohesive within the dark forest family
-      root.style.setProperty("--nav-bg", `rgba(${Math.max(18, r - 6)}, ${Math.max(12, g - 6)}, ${Math.max(9, b - 6)}, 0.72)`);
-      root.style.setProperty("--nav-ink", "#F0EAE1");
-      root.style.setProperty("--nav-ink-muted", "rgba(240, 234, 225, 0.66)");
-      root.style.setProperty("--nav-border", "rgba(240, 234, 225, 0.14)");
-      root.style.setProperty("--cursor-color", "#F0EAE1");
     };
 
     const update = () => {
       rafId = null;
       const vh = window.innerHeight || 1;
-      const focalY = vh * 0.5;
+      const focalY = vh * 0.45;
 
       const measured = SECTION_RGB.map((entry) => {
         const el = document.getElementById(entry.id);
@@ -77,8 +71,7 @@ export default function ScrollBackdrop() {
         return;
       }
 
-      // Generous, subtle transition band for fluid forest-tone breathing
-      const band = Math.min(340, Math.max(160, vh * 0.38));
+      const band = Math.min(340, Math.max(160, vh * 0.4));
       const distTop = focalY - cur.top;
       const distBottom = cur.bottom - focalY;
 
@@ -124,31 +117,31 @@ export default function ScrollBackdrop() {
 
   return (
     <>
-      {/* Continuous Pine Grove base canvas */}
+      {/* Continuous Warm Linen / Ivory / Soft Sage base canvas */}
       <div
         aria-hidden="true"
         className="fixed inset-0 -z-30 pointer-events-none"
         style={{ backgroundColor: "var(--canvas-bg)" }}
       />
 
-      {/* Soft atmospheric lighting: Pine Grove lift + Iced Americano shadow + restrained Red Inferno warmth */}
+      {/* Soft morning sunlight filtering through trees + dappled organic sage canopy shadows */}
       <div
         aria-hidden="true"
         className="fixed inset-0 -z-20 pointer-events-none"
         style={{
           backgroundImage: [
-            "radial-gradient(62% 50% at 18% 14%, rgba(34, 54, 49, 0.72) 0%, transparent 68%)",
-            "radial-gradient(50% 42% at 88% 82%, rgba(64, 14, 14, 0.24) 0%, transparent 72%)",
-            "radial-gradient(70% 55% at 80% 10%, rgba(26, 15, 10, 0.36) 0%, transparent 70%)",
-            "radial-gradient(85% 65% at 50% 100%, rgba(26, 15, 10, 0.44) 0%, transparent 72%)",
+            "radial-gradient(64% 52% at 88% 10%, rgba(221, 187, 118, 0.22) 0%, transparent 72%)",
+            "radial-gradient(56% 52% at 10% 34%, rgba(166, 184, 154, 0.2) 0%, transparent 72%)",
+            "radial-gradient(60% 48% at 84% 68%, rgba(104, 125, 87, 0.14) 0%, transparent 74%)",
+            "radial-gradient(68% 54% at 24% 92%, rgba(32, 59, 47, 0.1) 0%, transparent 74%)",
           ].join(", "),
         }}
       />
 
-      {/* Fine editorial film grain */}
+      {/* Fine sunlit reading-room paper grain */}
       <div
         aria-hidden="true"
-        className="fixed inset-0 -z-10 pointer-events-none opacity-[0.042] editorial-grain"
+        className="fixed inset-0 -z-10 pointer-events-none opacity-[0.028] botanical-grain"
       />
     </>
   );
