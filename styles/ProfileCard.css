@@ -1,0 +1,145 @@
+/* Dark Heritage Editorial Profile Card — Locked 4-Color Palette */
+
+.pc-card-container {
+  width: 100%;
+  max-width: 390px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+  position: relative;
+  z-index: 10;
+}
+
+.pc-card-wrapper {
+  --pointer-x: 50%;
+  --pointer-y: 50%;
+  --rotate-x: 0deg;
+  --rotate-y: 0deg;
+  --card-opacity: 0;
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+}
+
+.pc-card {
+  width: 100%;
+  background: linear-gradient(165deg, rgba(34, 54, 49, 0.92) 0%, #1a0f0a 62%, rgba(64, 14, 14, 0.36) 100%);
+  border-radius: 26px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(240, 234, 225, 0.16);
+  box-shadow: 0 32px 70px -20px rgba(10, 5, 3, 0.78);
+  transform: perspective(1200px) rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+  transition: transform 0.22s ease-out, border-color 0.35s ease, box-shadow 0.4s ease;
+  will-change: transform;
+}
+
+.pc-card-wrapper.active .pc-card {
+  border-color: rgba(240, 234, 225, 0.38);
+  box-shadow: 0 40px 85px -24px rgba(10, 5, 3, 0.92);
+  transition: transform 0.08s linear, border-color 0.35s ease, box-shadow 0.4s ease;
+}
+
+.pc-inside {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.pc-avatar-content {
+  position: relative;
+  z-index: 2;
+}
+
+.pc-user-info {
+  position: relative;
+  z-index: 5;
+  margin: 16px 24px 22px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(240, 234, 225, 0.055);
+  border: 1px solid rgba(240, 234, 225, 0.14);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pc-contact-btn {
+  flex-shrink: 0;
+  background-color: #f0eae1;
+  color: #1a0f0a;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 9px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.pc-contact-btn:hover {
+  background-color: #400e0e;
+  color: #f0eae1;
+  transform: translateY(-1px);
+}
+
+.pc-shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  opacity: var(--card-opacity);
+  background: radial-gradient(
+    420px circle at var(--pointer-x) var(--pointer-y),
+    rgba(240, 234, 225, 0.12),
+    transparent 62%
+  );
+  transition: opacity 0.35s ease;
+}
+
+.pc-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background: linear-gradient(
+    130deg,
+    rgba(240, 234, 225, 0.07) 0%,
+    transparent 45%,
+    rgba(26, 15, 10, 0.22) 100%
+  );
+}
+
+@keyframes cardFloatEditorial {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .pc-card-container {
+    max-width: 340px;
+  }
+
+  .pc-card {
+    animation: cardFloatEditorial 5.5s ease-in-out infinite;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-card {
+    animation: none !important;
+    transform: none !important;
+  }
+}
